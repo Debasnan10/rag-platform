@@ -1,0 +1,99 @@
+# =============================================================================
+# RAG Platform — Docker Compose
+# =============================================================================
+# Starts all 5 services with a single command: docker compose up --build
+#
+# Services:
+#   rag-app    :8000   FastAPI application
+#   chromadb   :8001   Vector store (persistent)
+#   ollama     :11434  Local LLM server
+#   prometheus :9090   Metrics collection
+#   grafana    :3000   Metrics dashboard (login: admin / admin)
+#
+# First-time setup:
+#   1. docker compose up --build
+#   2. docker compose exec ollama ollama pull llama3.2:3b
+#   3. Visit http://localhost:8000/docs  (API)
+#   4. Visit http://localhost:3000       (Grafana dashboard)
+# =============================================================================
+
+services:
+
+  # ── RAG Application ─────────────────────────────────────────────────────────
+  rag-app:
+    build: .
+    container_name: rag-app
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      # Override localhost URLs with Docker service names
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - CHROMA_HOST=chromadb
+    volumes:
+      - .:/app                          # mount source code for --reload to work
+    depends_on:
+      - chromadb
+      - ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # ── ChromaDB (Vector Store) ──────────────────────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:latest
+    container_name: rag-chromadb
+    ports:
+      - "8001:8000"                     # ChromaDB listens on 8000 internally
+    volumes:
+      - chroma_data:/chroma/chroma      # persist vector data between restarts
+    restart: unless-stopped
+
+  # ── Ollama (Local LLM) ───────────────────────────────────────────────────────
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama       # persist downloaded models
+    restart: unless-stopped
+    # After first docker compose up, pull the model once:
+    #   docker compose exec ollama ollama pull llama3.2:3b
+
+  # ── Prometheus (Metrics Collector) ───────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: rag-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./docker/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+
+  # ── Grafana (Metrics Dashboard) ──────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:latest
+    container_name: rag-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./docker/grafana/datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+# ── Named Volumes (persist data between container restarts) ────────────────────
+volumes:
+  chroma_data:
+  ollama_data:
+  grafana_data:

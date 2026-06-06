@@ -1,0 +1,39 @@
+# =============================================================================
+# RAG Platform — Full Project Dependencies
+# =============================================================================
+# Dependencies are grouped by the phase they are first introduced.
+# All phases use a single requirements.txt so the Docker image is built once.
+# =============================================================================
+
+# ── Phase 1: Foundation ───────────────────────────────────────────────────────
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+python-dotenv>=1.0.0
+httpx>=0.25.0
+
+# ── Phase 2: Document Ingestion ───────────────────────────────────────────────
+pypdf>=3.17.0
+python-docx>=1.1.0
+beautifulsoup4>=4.12.3
+lxml>=5.1.0
+markdown>=3.5.2
+
+# ── Phase 3: Embeddings + Vector Store ───────────────────────────────────────
+sentence-transformers>=2.3.0
+chromadb>=0.4.22
+
+# ── Phase 4: Retrieval (BM25 + LangChain) ────────────────────────────────────
+rank-bm25>=0.2.2
+langchain>=0.1.9
+langchain-community>=0.0.24
+
+# ── Phase 5: API + Observability ─────────────────────────────────────────────
+fastapi>=0.109.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+prometheus-client>=0.20.0
+prometheus-fastapi-instrumentator>=6.4.0
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest>=7.4.4
+pytest-asyncio>=0.23.3

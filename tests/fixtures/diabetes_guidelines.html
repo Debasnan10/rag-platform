@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinical Practice Guideline: Type 2 Diabetes Mellitus Management</title>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --text-dark: #2d3748;
+            --text-light: #718096;
+            --bg-light: #f7fafc;
+            --border-color: #e2e8f0;
+            --warning-bg: #fff5f5;
+            --warning-border: #feb2b2;
+            --warning-text: #9b2c2c;
+            --success-bg: #f0fff4;
+            --success-border: #9ae6b4;
+            --success-text: #22543d;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--accent-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        header p {
+            margin: 0.5rem 0 0 0;
+            font-size: 1.1rem;
+            color: #e2e8f0;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: #cbd5e0;
+            margin-top: 1rem;
+        }
+
+        nav {
+            background-color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        nav a:hover {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        section {
+            margin-bottom: 3.5rem;
+            scroll-margin-top: 4rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+            font-size: 1.6rem;
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 1.25rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background-color: #fcfdfd;
+        }
+
+        .highlight-box {
+            background-color: var(--bg-light);
+            border-left: 4px solid var(--accent-color);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning-box {
+            background-color: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            border-left: 4px solid var(--warning-text);
+            color: var(--warning-text);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .success-box {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+            border-left: 4px solid var(--success-text);
+            color: var(--success-text);
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            border-radius: 4px;
+        }
+
+        .step-container {
+            border-left: 2px dashed var(--secondary-color);
+            padding-left: 1.5rem;
+            margin-left: 0.5rem;
+            position: relative;
+        }
+
+        .step-block {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .step-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--bg-light);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+            }
+            nav {
+                display: none;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Clinical Practice Guideline: Type 2 Diabetes Management</h1>
+        <p>Evidence-Based Protocol for Institutional Providers, Physicians, and Nursing Staff</p>
+        <div class="meta-info">
+            Published: June 2026 | Version 4.2 | Review Cycle: Annual | Approved by: Clinical Governance Board
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#overview">1. Overview</a></li>
+            <li><a href="#diagnosis">2. Diagnosis Criteria</a></li>
+            <li><a href="#targets">3. Treatment Targets</a></li>
+            <li><a href="#medication">4. Medication Protocol</a></li>
+            <li><a href="#monitoring">5. Monitoring Schedule</a></li>
+            <li><a href="#lifestyle">6. Lifestyle Recommendations</a></li>
+            <li><a href="#hypoglycemia">7. Hypoglycemia Management</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+
+        <!-- 1. OVERVIEW -->
+        <section id="overview">
+            <h2>1. Overview & Pathophysiology</h2>
+            <p>
+                Type 2 Diabetes Mellitus (T2DM) is a chronic, progressive metabolic disorder characterized by persistent hyperglycemia resulting from a combination of progressive insulin secretion defects and profound peripheral insulin resistance. Unlike Type 1 diabetes, which involves absolute insulin deficiency caused by autoimmune destruction of pancreatic beta cells, T2DM is marked by relative insulin deficiency. Initially, beta cells compensate for insulin tissue resistance by hypersecreting insulin. Over time, chronic metabolic stress, lipotoxicity, glucotoxicity, and genetic predispositions lead to beta-cell exhaustion and eventual secretory failure.
+            </p>
+            <p>
+                Globally, T2DM represents a massive public health challenge. Epidemiological data indicates that diabetes affects hundreds of millions of individuals worldwide, with its prevalence steadily escalating due to aging populations, urbanization, and increasing rates of obesity and sedentary lifestyles. It is a major driver of cardiovascular mortality, end-stage renal disease (ESRD), non-traumatic lower-limb amputations, and adult-onset blindness. Effective management demands an early, aggressive, and multi-faceted therapeutic approach targeting glycemic control, cardiovascular risk reduction, lifestyle optimization, and structured clinical monitoring.
+            </p>
+            <div class="highlight-box">
+                <strong>Core Differentiation (T1DM vs T2DM):</strong>
+                <ul>
+                    <li><strong>Type 1 Diabetes:</strong> Absolute insulin deficiency; autoantibodies present; rapid onset, typically in youth; requires immediate and lifelong basal-bolus insulin therapy.</li>
+                    <li><strong>Type 2 Diabetes:</strong> Peripheral insulin resistance combined with progressive, relative loss of beta-cell insulin secretion; strongly associated with visceral adiposity and aging; managed via lifestyle, oral agents, non-insulin injectables, and sometimes adjunctive insulin.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- 2. DIAGNOSIS CRITERIA -->
+        <section id="diagnosis">
+            <h2>2. Diagnosis Criteria</h2>
+            <p>
+                A definitive diagnosis of Type 2 Diabetes Mellitus must rely on standardized venous plasma laboratory testing. Point-of-care capillary blood glucose monitors are not validated for diagnostic confirmation. In the absence of unequivocal hyperglycemia with acute metabolic decompensation (e.g., hyperosmolar hyperglycemic state), diagnostic thresholds must be confirmed by a repeat test on a separate occasion using any of the approved modalities listed below.
+            </p>
+            <ul>
+                <li><strong>Fasting Blood Glucose (FBG):</strong> &ge; 126 mg/dL (7.0 mmol/L) after an absolute fast of at least 8 hours, verified on two distinct occasions.</li>
+                <li><strong>Random Blood Glucose:</strong> &ge; 200 mg/dL (11.1 mmol/L) in a patient presenting with classic symptoms of hyperglycemia (polyuria, polydipsia, polyphagia, unexplained weight loss) or during a hyperglycemic crisis.</li>
+                <li><strong>Hemoglobin A1c (HbA1c):</strong> &ge; 6.5% (48 mmol/mol) utilizing a laboratory assay certified by the National Glycohemoglobin Standardization Program (NGSP) and standardized to the Diabetes Control and Complications Trial (DCCT) assay.</li>
+                <li><strong>Oral Glucose Tolerance Test (OGTT):</strong> &ge; 200 mg/dL (11.1 mmol/L) at the 2-hour post-load mark, utilizing a standardized solution containing the equivalent of 75 grams of anhydrous glucose dissolved in water.</li>
+            </ul>
+
+            <h3>Diagnostic Thresholds Reference Table</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Diagnostic Category</th>
+                        <th>Fasting Plasma Glucose (mg/dL)</th>
+                        <th>2-Hour Post-Load OGTT (mg/dL)</th>
+                        <th>Hemoglobin A1c (HbA1c)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Normal Range</strong></td>
+                        <td>&lt; 100 mg/dL</td>
+                        <td>&lt; 140 mg/dL</td>
+                        <td>&lt; 5.7%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Pre-Diabetes</strong></td>
+                        <td>100 &ndash; 125 mg/dL</td>
+                        <td>140 &ndash; 199 mg/dL</td>
+                        <td>5.7% &ndash; 6.4%</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Diabetes Mellitus</strong></td>
+                        <td>&ge; 126 mg/dL</td>
+                        <td>&ge; 200 mg/dL</td>
+                        <td>&ge; 6.5%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 3. TREATMENT TARGETS -->
+        <section id="targets">
+            <h2>3. Treatment Targets</h2>
+            <p>
+                Glycemic and macrovascular risk factor targets should be strictly individualized based on patient age, duration of diabetes, life expectancy, presence of established cardiovascular or renal disease, cognitive function, and history of severe hypoglycemia. 
+            </p>
+            <ul>
+                <li><strong>HbA1c Target:</strong>
+                    <ul>
+                        <li><strong>&lt; 7.0% (53 mmol/mol)</strong> for most non-pregnant adults to minimize microvascular complications without introducing undue risk of severe hypoglycemia.</li>
+                        <li><strong>&lt; 8.0% (64 mmol/mol)</strong> for elderly individuals, patients with a limited life expectancy, extensive history of severe hypoglycemia, advanced micro/macrovascular complications, or severe multiple comorbidities.</li>
+                    </ul>
+                </li>
+                <li><strong>Blood Pressure Target:</strong> &lt; 130/80 mmHg is recommended for most diabetic patients to reduce the risk of stroke, myocardial infarction, and nephropathy progression, provided it can be safely achieved without excessive orthostatic adverse effects.</li>
+                <li><strong>LDL Cholesterol Target:</strong> &lt; 70 mg/dL for patients with high cardiovascular risk or established atherosclerotic cardiovascular disease (ASCVD). For patients with extremely high risk or recurrent cardiovascular events, an LDL target of &lt; 55 mg/dL should be pursued.</li>
+                <li><strong>Fasting Plasma Glucose (Pre-prandial):</strong> 80 &ndash; 130 mg/dL (4.4 &ndash; 7.2 mmol/L).</li>
+                <li><strong>Post-Meal Glucose (2 hours post-prandial):</strong> &lt; 180 mg/dL (10.0 mmol/L).</li>
+            </ul>
+        </section>
+
+        <!-- 4. MEDICATION PROTOCOL -->
+        <section id="medication">
+            <h2>4. Medication Protocol</h2>
+            <p>
+                Pharmacotherapy should be initiated promptly following confirmation of diagnosis alongside intensive lifestyle modifications. Treatment escalation follows a structured, evidence-based algorithm based on clinical indicators, cardiovascular risk, renal status, and glycemic control.
+            </p>
+
+            <div class="step-container">
+                <div class="step-block">
+                    <div class="step-title">Step 1: First-Line Monotherapy</div>
+                    <p>
+                        Initiate <strong>Metformin 500 mg orally twice daily</strong> (or 1000 mg once daily with extended-release formulations to improve gastrointestinal tolerance). Metformin remains the preferred first-line agent owing to its high efficacy, low risk of hypoglycemia, weight neutrality, and long-term safety profile. 
+                        <br><small><em>Contraindications:</em> Avoid initiation if estimated Glomerular Filtration Rate (eGFR) is &lt; 30 mL/min/1.73m² or in cases of advanced, decompensated hepatic failure.</small>
+                    </p>
+                </div>
+
+                <div class="step-block">
+                    <div class="step-title">Step 2: Dual Therapy Consolidation (At 3 Months)</div>
+                    <p>
+                        If the patient's HbA1c remains above their individualized target after 3 months of optimized Metformin monotherapy, a second agent must be added. The choice of the secondary therapeutic agent is guided by the patient's specific clinical phenotype:
+                    </p>
+                    <ul>
+                        <li><strong>Established Cardiovascular Disease (ASCVD/HF):</strong> Add an <strong>SGLT2 Inhibitor</strong> (e.g., Empagliflozin 10&ndash;25 mg once daily) due to proven cardioprotective and heart failure hospitalization benefits.</li>
+                        <li><strong>Significant Obesity (BMI &ge; 30 kg/m²):</strong> Add a <strong>GLP-1 Receptor Agonist</strong> (e.g., Semaglutide titrated up to 1.0&ndash;2.0 mg subcutaneously weekly) to maximize weight loss and reduce macrovascular events.</li>
+                        <li><strong>Chronic Kidney Disease (eGFR &lt; 60 or Albuminuria):</strong> Add a <strong>DPP-4 Inhibitor</strong> (e.g., Sitagliptin 100 mg once daily, adjusted for eGFR) for patients with renal limitations who cannot tolerate SGLT2 inhibitors or require weight-neutral options.</li>
+                    </ul>
+                </div>
+
+                <div class="step-block">
+                    <div class="step-title">Step 3: Triple Therapy or Complex Intensification</div>
+                    <p>
+                        If HbA1c is still not at target despite 3 months of dual therapy, escalate to triple combination therapy (Metformin + SGLT2i + GLP-1 RA/DPP-4i) or immediately transition to injectable basal insulin.
+                    </p>
+                </div>
+            </div>
+
+            <h3>Insulin Initiation and Titration Protocol</h3>
+            <p>
+                Insulin therapy must be initiated immediately if the patient presents with highly decompensated clinical markers: an initial HbA1c &gt; 10%, a fasting blood glucose consistently exceeding 300 mg/dL, or if the patient displays signs of significant catabolism (unplanned weight loss, ketonuria).
+            </p>
+            <div class="highlight-box">
+                <strong>Standard Basal Insulin Starting Formula:</strong>
+                <div style="text-align: center; margin: 1rem 0; font-size: 1.2rem;">
+                    <span class="math">Starting Dose = (0.1 to 0.2 units) &times; Body Weight (kg) / day</span>
+                </div>
+                <p>
+                    <strong>Titration Schedule:</strong> Administer subcutaneously once daily at bedtime (using Glargine or Detemir). Instruct the patient to self-titrate the dose by adding 2 units every 3 days if the fasting blood glucose remains consistently above 130 mg/dL. In case of any single unexplained fasting glucose reading below 70 mg/dL, reduce the basal dose immediately by 4 units or 10%, whichever is greater.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. MONITORING SCHEDULE -->
+        <section id="monitoring">
+            <h2>5. Monitoring Schedule</h2>
+            <p>
+                A proactive, structured longitudinal monitoring schedule is essential to identify sub-optimal metabolic control, prevent acute complications, and screen for microvascular and macrovascular damage early.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Clinical Parameter</th>
+                        <th>Frequency for Stable / Controlled Patients</th>
+                        <th>Frequency for Unstable / Escalating Patients</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hemoglobin A1c (HbA1c)</strong></td>
+                        <td>Every 6 months</td>
+                        <td>Every 3 months (until stabilized)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fasting Glucose (SMBG)</strong></td>
+                        <td>Weekly self-monitoring (for non-insulin users)</td>
+                        <td>Daily (Multiple times daily if on basal-bolus insulin)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Blood Pressure</strong></td>
+                        <td>Every routine clinical visit</td>
+                        <td>Bi-weekly home tracking until &lt; 130/80 mmHg</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Kidney Function (eGFR &amp; Urine Albumin)</strong></td>
+                        <td>Annually</td>
+                        <td>Every 3 to 6 months if chronic kidney disease is present</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dilated Eye Examination</strong></td>
+                        <td>Annually (by Optometrist/Ophthalmologist)</td>
+                        <td>More frequently if retinopathy is diagnosed</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Comprehensive Foot Examination</strong></td>
+                        <td>Every routine clinical visit (Visual/Monofilament)</td>
+                        <td>Daily self-inspection by the patient at home</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- 6. LIFESTYLE RECOMMENDATIONS -->
+        <section id="lifestyle">
+            <h2>6. Lifestyle Recommendations</h2>
+            <p>
+                Therapeutic lifestyle interventions serve as the fundamental cornerstone of type 2 diabetes management and must be continuously reinforced by all members of the care team at every clinical touchpoint.
+            </p>
+            <ul>
+                <li><strong>Nutritional Therapy:</strong> Medical Nutrition Therapy (MNT) should favor a Mediterranean-style, whole-food, or low-carbohydrate dietary pattern. Patients must severely restrict refined sugars, high-fructose corn syrups, and simple carbohydrates. To facilitate therapeutic weight loss in overweight or obese individuals, target a consistent energy deficit of <strong>500 calories per day</strong>.</li>
+                <li><strong>Physical Activity:</strong> Patients should engage in a minimum of <strong>150 minutes of moderate-intensity aerobic physical activity per week</strong> (such as brisk walking, swimming, or cycling). This should be spread out over at least 3 days a week, ensuring no more than 2 consecutive days pass without activity. Additionally, resistance and strength training should be performed 2 to 3 times per week on non-consecutive days.</li>
+                <li><strong>Weight Optimization:</strong> Achieving a sustained <strong>5% to 10% reduction in total body weight</strong> has been robustly demonstrated to drastically improve insulin sensitivity, reduce hepatic steatosis, lower HbA1c values, and in some cases, induce clinical diabetes remission.</li>
+                <li><strong>Smoking Cessation:</strong> Smoking tobacco doubles the baseline cardiovascular risk in patients diagnosed with diabetes. Tobacco use accentuates endothelial dysfunction, accelerates microvascular damage, and must be aggressively countered with institutional cessation programs, nicotine replacement therapy, or pharmacological aids.</li>
+            </ul>
+        </section>
+
+        <!-- 7. HYPOGLYCEMIA MANAGEMENT -->
+        <section id="hypoglycemia">
+            <h2>7. Hypoglycemia Management</h2>
+            <p>
+                Hypoglycemia represents an acute, potentially life-threatening complication of secretagogue or insulin therapy. All clinical and nursing personnel must be fully proficient in the immediate identification and correction of low blood sugar levels using standardized operational rules.
+            </p>
+
+            <div class="warning-box">
+                <strong>Mild-to-Moderate Hypoglycemia (Capillary Glucose 54 &ndash; 70 mg/dL):</strong>
+                <p>
+                    The patient is conscious, coherent, and capable of oral intake. Manage promptly via the <strong>Rule of 15</strong>:
+                </p>
+                <ol>
+                    <li>Administer <strong>15 grams of fast-acting, simple carbohydrates</strong> orally. Approved standard examples include:
+                        <ul>
+                            <li>4 commercial glucose tablets</li>
+                            <li>150 mL (approx. 5 oz) of fruit juice or regular non-diet soda</li>
+                            <li>1 tablespoon of pure sugar or honey</li>
+                        </ul>
+                    </li>
+                    <li>Instruct the patient to rest quietly for <strong>15 minutes</strong>.</li>
+                    <li>Recheck the capillary blood glucose level after the 15-minute interval.</li>
+                    <li>If the glucose level remains &lt; 70 mg/dL, repeat the sequence by administering another 15g of carbohydrates and rechecking in 15 minutes. Once normal ranges are restored, the patient should consume a small snack containing complex carbohydrates and lean protein (e.g., crackers with cheese) to maintain glycemic stability.</li>
+                </ol>
+            </div>
+
+            <div class="warning-box" style="background-color: #fff5f5; border-color: #fc8181; color: #742a2a;">
+                <strong>Severe Hypoglycemia (Capillary Glucose &lt; 54 mg/dL or Cognitive Impairment):</strong>
+                <p>
+                    The patient exhibits confusion, altered mental status, seizures, unconsciousness, or is otherwise unable to safely swallow without risk of aspiration.
+                </p>
+                <ul>
+                    <li><strong>Outpatient / No Intravenous Access Available:</strong> Administer <strong>1 mg of Glucagon intramuscularly (IM)</strong> or subcutaneously immediately. Train family members and caretakers on proper injection execution. Turn the patient onto their side to prevent aspiration in the event of post-injection emesis.</li>
+                    <li><strong>Inpatient / Intravenous Access Established:</strong> Administer <strong>10 to 25 grams of concentrated Dextrose intravenously</strong> (typically 20 to 50 mL of 50% Dextrose solution [D50W], or 100 to 200 mL of 10% Dextrose solution [D10W]) infused over 3 to 5 minutes. Continuous monitoring is mandatory until mental status resolves and blood glucose reliably stabilizes above 100 mg/dL.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Institutional Clinical Excellence Network. All Rights Reserved. For Internal Professional Medical Use Only.</p>
+        <p>This protocol complies with contemporary consensus recommendations from the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD). It does not replace independent clinical judgment tailored to individual patient presentations.</p>
+    </footer>
+
+</body>
+</html>
